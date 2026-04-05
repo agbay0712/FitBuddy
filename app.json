@@ -7,33 +7,63 @@
     "icon": "./assets/images/icon.png",
     "scheme": "fitbuddy",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "splash": {
-      "image": "./assets/images/splash-icon.png",
+      "image": "./assets/images/icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "bundleIdentifier": "com.vansut123.fitbuddy",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSHealthShareUsageDescription": "FitBuddy needs to read your step data to track your daily progress and help you reach your fitness goals.",
+        "NSHealthUpdateUsageDescription": "FitBuddy needs to sync your activity data to keep your progress up to date."
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "foregroundImage": "./assets/images/icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.ACTIVITY_RECOGNITION",
+        "android.permission.BODY_SENSORS",
+        "android.permission.STEP_COUNTER",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.WAKE_LOCK"
+      ],
+      "package": "com.vansut123.fitbuddy"
     },
     "web": {
       "bundler": "metro",
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/icon.png"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      "react-native-google-fit",
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "Allow FitBuddy to track your steps to help you reach your daily goals."
+        }
+      ],
+      [
+        "react-native-health",
+        {
+          "healthSharePermission": "Allow FitBuddy to check your daily step count."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "edd06aaf-ffee-4656-9a51-7b146d718b38"
+      }
     }
   }
 }
